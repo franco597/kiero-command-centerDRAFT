@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiero Command Center V3</title>
+<style>
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#f4f5f9;color:#222}
+.header{background:linear-gradient(135deg,#6b4fd3,#8f7cff);color:white;padding:24px}
+.container{max-width:1200px;margin:auto;padding:24px}
+.card{background:white;border-radius:16px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.btn{background:#6b4fd3;color:white;border:none;padding:14px;border-radius:12px;cursor:pointer;width:100%}
+.choice{background:#eee;padding:14px;border-radius:10px;margin:8px 0;cursor:pointer}
+#flow{display:none}
+.badge{background:#fff3cd;padding:10px;border-radius:10px;margin:5px 0}
+.logo{height:70px;border-radius:12px;background:white;color:#6b4fd3;display:flex;align-items:center;justify-content:center;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="container">
+<div class="logo">KIERO LOGO / IMAGEN OFICIAL AQUÍ</div>
+<h1>Kiero Command Center</h1>
+<p>Propuesta MVP para estandarizar respuestas, incidencias y Customer Experience.</p>
+</div>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h2>🚨 Prioridad de Respuesta</h2>
+<div class="badge">🔴 Responder inmediatamente (0-30 min): TikTok DM, WhatsApp, TikTok Live</div>
+<div class="badge">🟠 Responder hoy (&lt;2h): Instagram DM, TikTok Comentarios, Reviews</div>
+<div class="badge">🟡 Responder durante el día: Email y Formularios Web</div>
+<div class="badge">⚫ Escalar inmediatamente: Pedido perdido, Producto dañado, Queja pública</div>
+</div>
+
+<div class="card">
+<h2>💬 Responder Cliente</h2>
+<p>Flujo guiado para llegar a la plantilla correcta.</p>
+<button class="btn" onclick="startFlow()">Iniciar</button>
+</div>
+
+<div id="flow" class="card">
+<h2 id="question">¿De dónde llegó el mensaje?</h2>
+<div id="options"></div>
+</div>
+
+<div class="card">
+<h2>⭐ Encuesta de Satisfacción</h2>
+<p>Aquí se colocará el enlace oficial.</p>
+<button class="btn" onclick="alert('Aquí copiará el enlace oficial de encuesta')">Copiar Encuesta</button>
+</div>
+
+<div class="card">
+<h2>📌 Casos Críticos</h2>
+<ul>
+<li>Producto dañado</li>
+<li>Pedido perdido</li>
+<li>Queja pública</li>
+<li>Problema en Live</li>
+<li>Reembolso complejo</li>
+</ul>
+</div>
+
+</div>
+
+<script>
+const steps = [
+{
+q:"¿De dónde llegó el mensaje?",
+a:["TikTok","TikTok Shop","TikTok Live","Instagram","WhatsApp","Email","Web"]
+},
+{
+q:"¿Qué tipo de interacción es?",
+a:["Comentario","DM","Review","Live","Email","Formulario"]
+},
+{
+q:"¿Qué necesita el usuario?",
+a:["Producto","Pedido","Envío","Pago","Incidencia","Colaboración","Postventa"]
+},
+{
+q:"¿Sobre qué situación?",
+a:["Beneficios","Ingredientes","Seguimiento","Retraso","Producto dañado","Pedido perdido","Recompra"]
+}
+];
+
+let current=0;
+
+function renderStep(){
+document.getElementById("question").innerText=steps[current].q;
+let html="";
+steps[current].a.forEach(x=>{
+html+=`<div class="choice" onclick="nextStep('${x}')">${x}</div>`;
+});
+document.getElementById("options").innerHTML=html;
+}
+
+function startFlow(){
+document.getElementById("flow").style.display="block";
+current=0;
+renderStep();
+}
+
+function nextStep(v){
+current++;
+if(current>=steps.length){
+document.getElementById("question").innerText="✅ Plantilla Sugerida";
+document.getElementById("options").innerHTML=`
+<div class="card">
+<b>Aquí aparecerá la plantilla oficial de Kiero.</b><br><br>
+Información a solicitar.<br>
+Escalamiento requerido.<br>
+Seguimiento recomendado.<br>
+Botón: Copiar respuesta.<br>
+Botón: Copiar encuesta.
+</div>`;
+return;
+}
+renderStep();
+}
+</script>
+
+</body>
+</html>
